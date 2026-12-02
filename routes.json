@@ -1,0 +1,17 @@
+{
+  "primary": {
+    "name": "PersonalAssistant MCP & Dashboard",
+    "prefix": "/",
+    "upstream_env": "PRIMARY_UPSTREAM_URL",
+    "default_upstream": "http://127.0.0.1:8767"
+  },
+  "finance": {
+    "name": "Structural Evaluation Engine (Portfolio Web + Structure MCP)",
+    "prefix": "/finance",
+    "web_upstream_env": "FINANCE_UPSTREAM_URL",
+    "default_web_upstream": "http://127.0.0.1:8785",
+    "mcp_prefix": "/finance/mcp",
+    "mcp_upstream_env": "FINANCE_MCP_UPSTREAM_URL",
+    "default_mcp_upstream": "http://127.0.0.1:8765"
+  }
+}
