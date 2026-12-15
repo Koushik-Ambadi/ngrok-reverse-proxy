@@ -6,7 +6,7 @@
     "default_upstream": "http://127.0.0.1:8767"
   },
   "finance": {
-    "name": "Modular Finance Analytics Workbench (Portfolio Web + Structure MCP)",
+    "name": "Structural Evaluation Engine (Portfolio Web + Structure MCP)",
     "prefix": "/finance",
     "web_upstream_env": "FINANCE_UPSTREAM_URL",
     "default_web_upstream": "http://127.0.0.1:8785",

@@ -23,7 +23,7 @@ class ProxySettings(BaseSettings):
     finance_port: int = Field(default=8785, ge=1, le=65535)
     finance_mcp_upstream_url: str = "http://127.0.0.1:8765"
     finance_mcp_port: int = Field(default=8765, ge=1, le=65535)
-    finance_app_dir: str = r"D:\modular-finance-workbench"
+    finance_app_dir: str = r"D:\STRUCTURAL EVALUATION ENGINE"
 
     oauth_db_path: str = r"D:\personalAssistant\.runtime\mcp\oauth.sqlite3"
     runtime_path: str = ".runtime"
