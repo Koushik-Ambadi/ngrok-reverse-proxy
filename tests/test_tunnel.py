@@ -66,7 +66,7 @@ def test_startup_scripts_configure_limited_non_admin_recovery():
     start_ps1 = (root / "scripts/start-proxy.ps1").read_text(encoding="utf-8")
     install_ps1 = (root / "scripts/install-startup.ps1").read_text(encoding="utf-8")
     assert "ngrok_reverse_proxy.tunnel" in start_ps1
-    assert "STRUCTURAL EVALUATION ENGINE" in start_ps1
+    assert "modular-finance-workbench" in start_ps1
     assert "RunLevel Limited" in install_ps1
     assert "RunLevel Highest" not in install_ps1
 

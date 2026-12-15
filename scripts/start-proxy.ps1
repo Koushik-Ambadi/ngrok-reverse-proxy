@@ -43,7 +43,7 @@ try {
     # Supervise shared Finance / Portfolio Dashboard upstream on port 8785 (crash-isolated)
     try {
         $financePort = if ($env:FINANCE_PORT) { [int]$env:FINANCE_PORT } else { 8785 }
-        $financeDir = if ($env:FINANCE_APP_DIR) { $env:FINANCE_APP_DIR } else { 'D:\STRUCTURAL EVALUATION ENGINE' }
+        $financeDir = if ($env:FINANCE_APP_DIR) { $env:FINANCE_APP_DIR } else { 'D:\modular-finance-workbench' }
         if (Test-Path -LiteralPath $financeDir) {
             $financeListener = Get-NetTCPConnection -State Listen -LocalPort $financePort -ErrorAction SilentlyContinue |
                 Select-Object -First 1
@@ -51,8 +51,10 @@ try {
                 $financeVenvPython = Join-Path $financeDir '.venv\Scripts\pythonw.exe'
                 $financePython = if (Test-Path -LiteralPath $financeVenvPython) { $financeVenvPython } else { $pythonw }
                 $financeLog = Join-Path $runtime 'upstream-finance.stderr.log'
+                $financeOutLog = Join-Path $runtime 'upstream-finance.stdout.log'
                 $env:QPA_HOST = '127.0.0.1'
                 $env:QPA_PORT = "$financePort"
+                $env:PYTHONPATH = Join-Path $financeDir 'portfolio-analytics\src'
                 $financeArgs = if (Test-Path -LiteralPath (Join-Path $financeDir 'portfolio-analytics\src\quant_portfolio_analytics\cli.py')) {
                     @('-m', 'quant_portfolio_analytics.cli')
                 } elseif (Test-Path -LiteralPath (Join-Path $financeDir 'src\finance\main.py')) {
@@ -64,6 +66,7 @@ try {
                     -ArgumentList $financeArgs `
                     -WorkingDirectory $financeDir `
                     -WindowStyle Hidden `
+                    -RedirectStandardOutput $financeOutLog `
                     -RedirectStandardError $financeLog
             }
         }
@@ -75,7 +78,7 @@ try {
     # Supervise shared Structure Eval MCP upstream on port 8765 (crash-isolated)
     try {
         $mcpPort = if ($env:FINANCE_MCP_PORT) { [int]$env:FINANCE_MCP_PORT } else { 8765 }
-        $financeDir = if ($env:FINANCE_APP_DIR) { $env:FINANCE_APP_DIR } else { 'D:\STRUCTURAL EVALUATION ENGINE' }
+        $financeDir = if ($env:FINANCE_APP_DIR) { $env:FINANCE_APP_DIR } else { 'D:\modular-finance-workbench' }
         if (Test-Path -LiteralPath $financeDir) {
             $mcpListener = Get-NetTCPConnection -State Listen -LocalPort $mcpPort -ErrorAction SilentlyContinue |
                 Select-Object -First 1
@@ -83,6 +86,7 @@ try {
                 $financeVenvPython = Join-Path $financeDir '.venv\Scripts\pythonw.exe'
                 $financePython = if (Test-Path -LiteralPath $financeVenvPython) { $financeVenvPython } else { $pythonw }
                 $mcpLog = Join-Path $runtime 'upstream-structure-mcp.stderr.log'
+                $mcpOutLog = Join-Path $runtime 'upstream-structure-mcp.stdout.log'
                 $env:MSEE_TRANSPORT = 'streamable-http'
                 $env:MSEE_HOST = '127.0.0.1'
                 $env:MSEE_PORT = "$mcpPort"
@@ -91,6 +95,7 @@ try {
                     -ArgumentList @('-m', 'market_structure_evidence_engine.mcp_server') `
                     -WorkingDirectory $financeDir `
                     -WindowStyle Hidden `
+                    -RedirectStandardOutput $mcpOutLog `
                     -RedirectStandardError $mcpLog
             }
         }
